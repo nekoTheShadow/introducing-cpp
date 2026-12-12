@@ -11,4 +11,6 @@ std::vector<double> get_prices(std::istream& input_stream,
 void test_input();
 std::vector<double> get_prices(double price, size_t count);
 std::vector<double> get_prices(double price, size_t count, double volatility);
+std::vector<double> get_prices(double price, size_t count,
+                               std::function<double()> next_price);
 }  // namespace stock_prices

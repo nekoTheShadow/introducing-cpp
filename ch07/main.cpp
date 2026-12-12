@@ -46,4 +46,26 @@ int main() {
   std::println("Profit {}", profit);
 
   trading_game();
+
+  std::random_device rd{};
+  std::default_random_engine generator(rd());
+  std::uniform_int_distribution distribution{1, 6};
+
+  double price = 100.0;
+  const double volatility = 0.05;
+  auto next_price = [volatility, &price, &generator, &distribution]() {
+    double percent = volatility * distribution(generator);
+    price += price * percent;
+    return price;
+  };
+  const auto more_prices = stock_prices::get_prices(100.0, 10, next_price);
+
+  const double step = price / 100;
+  std::uniform_int_distribution<> uniform_distrib{-1, +1};
+  auto next_uniform_price = [step, &price, &generator, &uniform_distrib]() {
+    price += step * uniform_distrib(generator);
+    return price;
+  };
+  const auto even_more_prices =
+      stock_prices::get_prices(100.0, 10, next_uniform_price);
 }

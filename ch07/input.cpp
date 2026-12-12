@@ -69,4 +69,10 @@ std::vector<double> get_prices(double price, size_t count, double volatility) {
   return prices;
 }
 
+std::vector<double> get_prices(double price, size_t count,
+                               std::function<double()> next_price) {
+  std::vector<double> prices(count);
+  std::ranges::generate(prices.begin(), prices.end(), next_price);
+  return prices;
+}
 }  // namespace stock_prices
