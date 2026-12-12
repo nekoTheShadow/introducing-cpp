@@ -75,4 +75,12 @@ std::vector<double> get_prices(double price, size_t count,
   std::ranges::generate(prices.begin(), prices.end(), next_price);
   return prices;
 }
+
+std::vector<double> get_prices_improved(double price, size_t count,
+                                        std::function<double()> next_price) {
+  std::vector<double> prices{};
+  prices.reserve(count);
+  std::ranges::generate_n(std::back_inserter(prices), count, next_price);
+  return prices;
+}
 }  // namespace stock_prices
