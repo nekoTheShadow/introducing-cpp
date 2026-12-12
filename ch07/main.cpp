@@ -2,6 +2,7 @@
 #include <print>
 #include <random>
 
+#include "analysis.h"
 #include "input.h"
 
 void random_experiment() {
@@ -12,6 +13,24 @@ void random_experiment() {
   std::println("Dice roll {}", roll);
 }
 
+void trading_game() {
+  const double start_price = 100.0;
+  std::println("Stock bought for: {}", start_price);
+  auto prices = stock_prices::get_prices(start_price, 10);
+  for (auto price : prices) {
+    std::println("Current price: {}", price);
+    std::println("Press (s) to sell");
+    char choice{};
+    std::cin >> choice;
+    if (choice == 's') {
+      const double profit = price - start_price;
+      std::println("Profit {}");
+      break;
+    }
+  }
+  std::println("Game over");
+}
+
 int main() {
   random_experiment();
   stock_prices::test_input();
@@ -20,4 +39,7 @@ int main() {
   for (double price : prices) {
     std::println("{}", price);
   }
+  const auto profit = stock_prices::profit_one_first_uptick(prices);
+  std::println("Profilt {}", profit);
+  trading_game();
 }
