@@ -2,6 +2,8 @@
 #include <print>
 #include <random>
 
+#include "input.h"
+
 void random_experiment() {
   std::random_device rd{};
   std::default_random_engine generator(rd());
@@ -10,4 +12,12 @@ void random_experiment() {
   std::println("Dice roll {}", roll);
 }
 
-int main() { random_experiment(); }
+int main() {
+  random_experiment();
+  stock_prices::test_input();
+  const auto prices = stock_prices::get_prices(100.0, 10);
+  std::println("Got prices:");
+  for (double price : prices) {
+    std::println("{}", price);
+  }
+}
