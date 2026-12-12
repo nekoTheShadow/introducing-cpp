@@ -24,7 +24,7 @@ void trading_game() {
     std::cin >> choice;
     if (choice == 's') {
       const double profit = price - start_price;
-      std::println("Profit {}");
+      std::println("Profit {}", price);
       break;
     }
   }
@@ -34,12 +34,16 @@ void trading_game() {
 int main() {
   random_experiment();
   stock_prices::test_input();
-  const auto prices = stock_prices::get_prices(100.0, 10);
+
+  // const auto prices = stock_prices::get_prices(100.0, 10);
+  const auto prices = stock_prices::get_prices(100.0, 10, 0.05);
   std::println("Got prices:");
   for (double price : prices) {
     std::println("{}", price);
   }
+
   const auto profit = stock_prices::profit_one_first_uptick(prices);
-  std::println("Profilt {}", profit);
+  std::println("Profit {}", profit);
+
   trading_game();
 }

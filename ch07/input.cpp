@@ -54,4 +54,19 @@ std::vector<double> get_prices(double price, size_t count) {
   return prices;
 }
 
+std::vector<double> get_prices(double price, size_t count, double volatility) {
+  std::vector<double> prices(count);
+
+  std::random_device rd{};
+  std::default_random_engine generator(rd());
+  std::uniform_int_distribution distribution{-1, +1};
+  auto next_price = [volatility, &price, &generator, &distribution]() {
+    double percent = volatility * distribution(generator);
+    price += price * percent;
+    return price;
+  };
+  std::ranges::generate(prices.begin(), prices.end(), next_price);
+  return prices;
+}
+
 }  // namespace stock_prices
