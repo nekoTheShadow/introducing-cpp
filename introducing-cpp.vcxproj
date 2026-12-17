@@ -196,7 +196,12 @@
     <ClCompile Include="ch06\main.cpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="ch06\view_experiment.cpp" />
+    <ClCompile Include="ch06\view_experiment.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+    </ClCompile>
+    <ClCompile Include="ch07\analysis.cpp" />
+    <ClCompile Include="ch07\input.cpp" />
+    <ClCompile Include="ch07\main.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="ch05\analysis.h">
@@ -211,6 +216,8 @@
     <ClInclude Include="ch06\input.h">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
     </ClInclude>
+    <ClInclude Include="ch07\analysis.h" />
+    <ClInclude Include="ch07\input.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

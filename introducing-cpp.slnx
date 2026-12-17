@@ -3,5 +3,6 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
+  <Project Path="ch08/ch08.vcxproj" Id="f8b8ae62-6cbd-4b82-93d0-3c16de003cda" />
   <Project Path="introducing-cpp.vcxproj" Id="8139c514-e935-4601-bc50-5213d850df26" />
 </Solution>
