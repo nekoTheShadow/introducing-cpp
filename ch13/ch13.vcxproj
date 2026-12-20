@@ -139,12 +139,14 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="historical_prices.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="stock.cpp" />
     <ClCompile Include="trade.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="asset.h" />
+    <ClInclude Include="historical_prices.h" />
     <ClInclude Include="stock.h" />
     <ClInclude Include="trade.h" />
   </ItemGroup>

@@ -1,7 +1,9 @@
+#include <iostream>
 #include <memory>
 #include <print>
 
 #include "asset.h"
+#include "historical_prices.h"
 #include "stock.h"
 #include "trade.h"
 
@@ -23,4 +25,14 @@ int main() {
   auto profit = trading_game(exchange);
   std::println("Total profit ${:.2f}", profit);
   std::println("Game over");
+
+  char choice;
+  std::cin >> choice;
+  if (choice == 'y') {
+    Exchange historical_exchange{
+        1, std::make_unique<HistoricalPrices>(exchange.get_prices())};
+    profit = trading_game(historical_exchange);
+    std::println("Total profit ${:.2f}", profit);
+    std::println("Game over");
+  }
 }
