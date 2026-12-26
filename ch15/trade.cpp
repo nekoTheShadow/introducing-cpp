@@ -9,6 +9,15 @@
 #include "events.h"
 #include "stock.h"
 
+namespace stock_prices {
+void display(const std::unordered_map<stock_prices::Event, int>& tally) {
+  for (auto [key, value] : tally) {
+    std::visit(stock_prices::DisplayEventName{}, key);
+    std::println(" : {}", value);
+  }
+}
+}  // namespace stock_prices
+
 double stock_prices::Exchange::next_price() {
   if (!asset) {
     throw std::invalid_argument{"No asset available"};
@@ -39,6 +48,7 @@ double stock_prices::trading_game(Exchange& exchange) {
   const double initial_funds{100.0};
   double funds{initial_funds};
   int number_of_shares{};
+  std::unordered_map<Event, int> tally;
 
   bool playing{true};
   while (playing) {
@@ -73,19 +83,13 @@ double stock_prices::trading_game(Exchange& exchange) {
       } else if (choice == 'q') {
         playing = false;
       }
-      std::visit(EventVisitor{funds}, generate_event());
+      const auto event = generate_event();
+      std::visit(EventVisitor{funds}, event);
+      ++tally[event];
     } catch (const no_more_prices&) {
       break;
     }
   }
+  display(tally);
   return funds - initial_funds;
 }
-
-namespace stock_prices {
-void display(const std::unordered_map<stock_prices::Event, int>& tally) {
-  for (auto [key, value] : tally) {
-    std::visit(stock_prices::DisplayEventName{}, key);
-    std::println(" : {}", value);
-  }
-
-}  // namespace stock_prices
