@@ -5,15 +5,20 @@
 #include <variant>
 
 namespace stock_prices {
-struct Nothing {};
+struct Nothing {
+  bool operator==(const Nothing&) const = default;
+};
 struct FixedFine {
   double fine{};
+  bool operator==(const FixedFine&) const = default;
 };
 struct Gift {
   double gift{};
+  bool operator==(const Gift&) const = default;
 };
 struct InterestPayment {
   double percent{};
+  bool operator==(const InterestPayment&) const = default;
 };
 using Event =
     std::variant<Nothing, FixedFine, Gift, InterestPayment, std::string>;
