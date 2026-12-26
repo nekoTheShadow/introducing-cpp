@@ -9,5 +9,6 @@
   <Project Path="ch11/ch11.vcxproj" Id="3f002312-b63a-43a3-a7de-d10a9343ceec" />
   <Project Path="ch12/ch12.vcxproj" Id="3cbda9bd-ecbf-4927-ae30-1e04be84f7a8" />
   <Project Path="ch13/ch13.vcxproj" Id="de5b9ac8-e056-4c6c-9a56-014e39195a36" />
+  <Project Path="ch14/ch14.vcxproj" Id="708282fd-bffd-4e84-8d89-31809895e551" />
   <Project Path="introducing-cpp.vcxproj" Id="8139c514-e935-4601-bc50-5213d850df26" />
 </Solution>
