@@ -35,4 +35,6 @@ struct EventVisitor {
   }
   void operator()(const std::string& message) { std::println("{}", message); }
 };
+
+Event generate_event();
 }  // namespace stock_prices
