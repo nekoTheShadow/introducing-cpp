@@ -4,6 +4,7 @@
 #include <format>
 #include <iostream>
 #include <print>
+#include <unordered_map>
 
 #include "events.h"
 #include "stock.h"
@@ -79,3 +80,12 @@ double stock_prices::trading_game(Exchange& exchange) {
   }
   return funds - initial_funds;
 }
+
+namespace stock_prices {
+void display(const std::unordered_map<stock_prices::Event, int>& tally) {
+  for (auto [key, value] : tally) {
+    std::visit(stock_prices::DisplayEventName{}, key);
+    std::println(" : {}", value);
+  }
+
+}  // namespace stock_prices

@@ -41,6 +41,18 @@ struct EventVisitor {
   void operator()(const std::string& message) { std::println("{}", message); }
 };
 
+struct DisplayEventName {
+  void operator()(const Nothing&) { std::println("Nothing"); }
+  void operator()(const FixedFine& event) {
+    std::println("Fixed fine {}", event.fine);
+  }
+  void operator()(const Gift& event) { std::println("Gift {}", event.gift); }
+  void operator()(const InterestPayment& event) {
+    std::println("Interest payment {}%", event.percent);
+  }
+  void operator()(const std::string& message) { std::println("{}", message); }
+};
+
 Event generate_event();
 }  // namespace stock_prices
 
